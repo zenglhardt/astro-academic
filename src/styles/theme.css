@@ -28,23 +28,45 @@
   --color-award-bg: #fdf8ea;
   --color-award-border: #e2ca85;
 
-  /* Curated accent presets — copy a preset into @theme above to switch the theme in seconds:
+  /* Curated full color presets (matching background, surface, rules, text, and accent).
+   * Copy a preset into @theme above to re-theme the site, and set `seo.themeColor` in site.config.ts
+   * to match `--color-paper`:
    *
-   * Slate Blue:
+   * Warm Paper + Oxblood (seo.themeColor: '#faf8f5'):
+   *   --color-paper: #faf8f5;
+   *   --color-surface: #f2efe9;
+   *   --color-rule: #dfd9ce;
+   *   --color-ink: #1c1917;
+   *   --color-muted: #57534e;
+   *   --color-accent: #8b2635;
+   *   --color-accent-bg: #f8ecee;
+   *
+   * Cool Mist + Slate Blue (seo.themeColor: '#f8fafc'):
+   *   --color-paper: #f8fafc;
+   *   --color-surface: #eef2f7;
+   *   --color-rule: #dbe3ee;
+   *   --color-ink: #0f172a;
+   *   --color-muted: #475569;
    *   --color-accent: #1d4ed8;
-   *   --color-accent-bg: #eff6ff;
+   *   --color-accent-bg: #e8effd;
    *
-   * Deep Crimson:
-   *   --color-accent: #8c1d40;
-   *   --color-accent-bg: #fdf2f5;
-   *
-   * Warm Terracotta:
+   * Warm Cream + Terracotta (seo.themeColor: '#fbf7f2'):
+   *   --color-paper: #fbf7f2;
+   *   --color-surface: #f3ece3;
+   *   --color-rule: #e4d8ca;
+   *   --color-ink: #1f1713;
+   *   --color-muted: #615249;
    *   --color-accent: #9a3412;
-   *   --color-accent-bg: #fff7ed;
+   *   --color-accent-bg: #faeae2;
    *
-   * Monochrome Ink:
+   * Warm Stone + Charcoal (seo.themeColor: '#f7f6f3'):
+   *   --color-paper: #f7f6f3;
+   *   --color-surface: #edece7;
+   *   --color-rule: #dcdad3;
+   *   --color-ink: #18181b;
+   *   --color-muted: #52525b;
    *   --color-accent: #18181b;
-   *   --color-accent-bg: #f4f4f5;
+   *   --color-accent-bg: #eaeae6;
    */
 
   /* Typography */

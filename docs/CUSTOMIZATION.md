@@ -21,21 +21,21 @@ Colors are defined as semantic Tailwind v4 `@theme` tokens in `src/styles/theme.
 | `--color-award-bg` | `#fdf8ea` | Award badge background |
 | `--color-award-border` | `#e2ca85` | Award badge border |
 
-### Curated Accent Presets
+### Curated Color Presets
 
-`src/styles/theme.css` includes four ready-to-use presets commented directly inside `@theme` (in addition to the default **PNW Pine**):
+`src/styles/theme.css` includes four complete drop-in presets commented directly inside `@theme` (each defining matching `--color-paper`, `--color-surface`, `--color-rule`, `--color-ink`, `--color-muted`, `--color-accent`, and `--color-accent-bg`, in addition to the default **White + PNW Pine**):
 
-| Preset | `--color-accent` | `--color-accent-bg` |
-| :--- | :--- | :--- |
-| **PNW Pine** *(default)* | `#1a5d47` | `#eef5f2` |
-| **Slate Blue** | `#1d4ed8` | `#eff6ff` |
-| **Deep Crimson** | `#8c1d40` | `#fdf2f5` |
-| **Warm Terracotta** | `#9a3412` | `#fff7ed` |
-| **Monochrome Ink** | `#18181b` | `#f4f4f5` |
+| Preset | `--color-paper` | `--color-accent` | `--color-accent-bg` |
+| :--- | :--- | :--- | :--- |
+| **White + PNW Pine** *(default)* | `#ffffff` | `#1a5d47` | `#eef5f2` |
+| **Warm Paper + Oxblood** | `#faf8f5` | `#8b2635` | `#f8ecee` |
+| **Cool Mist + Slate Blue** | `#f8fafc` | `#1d4ed8` | `#e8effd` |
+| **Warm Cream + Terracotta** | `#fbf7f2` | `#9a3412` | `#faeae2` |
+| **Warm Stone + Charcoal** | `#f7f6f3` | `#18181b` | `#eaeae6` |
 
-Uncomment one pair (or substitute your institution's brand colors) in `src/styles/theme.css`.
+Copy a preset block into `@theme` (or substitute your institution's brand colors) in `src/styles/theme.css`.
 
-> **Tip:** If you change `--color-paper` away from `#ffffff`, update `seo.themeColor` in `site.config.ts` to the same hex value so browser chrome and `site.webmanifest` stay in sync.
+> **Tip:** When choosing a preset whose `--color-paper` is not `#ffffff` (or setting your own background color), update `seo.themeColor` in `site.config.ts` to the same hex value so browser chrome and `site.webmanifest` stay in sync.
 
 ---
 
