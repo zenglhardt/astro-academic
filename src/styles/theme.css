@@ -10,33 +10,33 @@
 @import '@fontsource-variable/geist-mono';
 
 @theme {
-  /* Page and surface backgrounds */
+  /* Page and surface backgrounds (White + PNW Pine — default) */
   --color-paper: #ffffff;
-  --color-surface: #f6f5f9;
-  --color-rule: #e4e2ec;
+  --color-surface: #f4f7f5;
+  --color-rule: #dfe6e2;
 
   /* Text hierarchy */
-  --color-ink: #16151a;
-  --color-muted: #555260;
+  --color-ink: #141917;
+  --color-muted: #505b56;
 
-  /* Brand / link accent (University Purple — default) */
-  --color-accent: #4b2e83;
-  --color-accent-bg: #f4f1fa;
+  /* Brand / link accent (PNW Pine — default) */
+  --color-accent: #1a5d47;
+  --color-accent-bg: #eef5f2;
 
   /* Publication award badge */
   --color-award: #85580a;
   --color-award-bg: #fdf8ea;
   --color-award-border: #e2ca85;
 
-  /* Curated accent presets — uncomment one pair above to switch the theme in seconds:
+  /* Curated accent presets — copy a preset into @theme above to switch the theme in seconds:
    *
    * Slate Blue:
    *   --color-accent: #1d4ed8;
    *   --color-accent-bg: #eff6ff;
    *
-   * Forest Green:
-   *   --color-accent: #166534;
-   *   --color-accent-bg: #f0fdf4;
+   * Deep Crimson:
+   *   --color-accent: #8c1d40;
+   *   --color-accent-bg: #fdf2f5;
    *
    * Warm Terracotta:
    *   --color-accent: #9a3412;

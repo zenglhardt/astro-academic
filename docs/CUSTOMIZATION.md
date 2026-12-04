@@ -11,25 +11,25 @@ Colors are defined as semantic Tailwind v4 `@theme` tokens in `src/styles/theme.
 | Variable | Default | Used for |
 | :--- | :--- | :--- |
 | `--color-paper` | `#ffffff` | Page background |
-| `--color-surface` | `#f6f5f9` | Subtle cards, abstract panels, tag chips |
-| `--color-rule` | `#e4e2ec` | Borders, dividers, hairline rules |
-| `--color-ink` | `#16151a` | Primary headings and body text |
-| `--color-muted` | `#555260` | Secondary metadata, dates, author lists |
-| `--color-accent` | `#4b2e83` | Links, active states, focus rings |
-| `--color-accent-bg` | `#f4f1fa` | Active filter pills, `#anchor` publication highlight |
+| `--color-surface` | `#f4f7f5` | Subtle cards, abstract panels, tag chips |
+| `--color-rule` | `#dfe6e2` | Borders, dividers, hairline rules |
+| `--color-ink` | `#141917` | Primary headings and body text |
+| `--color-muted` | `#505b56` | Secondary metadata, dates, author lists |
+| `--color-accent` | `#1a5d47` | Links, active states, focus rings |
+| `--color-accent-bg` | `#eef5f2` | Active filter pills, `#anchor` publication highlight |
 | `--color-award` | `#85580a` | Award badge text and star icon |
 | `--color-award-bg` | `#fdf8ea` | Award badge background |
 | `--color-award-border` | `#e2ca85` | Award badge border |
 
 ### Curated Accent Presets
 
-`src/styles/theme.css` includes four ready-to-use accent pairs commented directly inside `@theme` (in addition to the default **University Purple**):
+`src/styles/theme.css` includes four ready-to-use presets commented directly inside `@theme` (in addition to the default **PNW Pine**):
 
 | Preset | `--color-accent` | `--color-accent-bg` |
 | :--- | :--- | :--- |
-| **University Purple** *(default)* | `#4b2e83` | `#f4f1fa` |
+| **PNW Pine** *(default)* | `#1a5d47` | `#eef5f2` |
 | **Slate Blue** | `#1d4ed8` | `#eff6ff` |
-| **Forest Green** | `#166534` | `#f0fdf4` |
+| **Deep Crimson** | `#8c1d40` | `#fdf2f5` |
 | **Warm Terracotta** | `#9a3412` | `#fff7ed` |
 | **Monochrome Ink** | `#18181b` | `#f4f4f5` |
 
