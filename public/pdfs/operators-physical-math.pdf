@@ -1,0 +1,74 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+7 0 obj
+<< /Length 3451 >>
+stream
+BT /F3 9.5 Tf 0.33 0.32 0.38 rg 56 742 Td (Proceedings of the Royal Society of London, Vol. 52, pp. 504-529 \(1893\)) Tj ET
+q 0.294 0.180 0.514 RG 1.4 w 56 732 m 556 732 l S Q
+BT /F2 19 Tf 0.09 0.08 0.10 rg 56 700 Td (On Operators in Physical Mathematics) Tj ET
+BT /F1 12 Tf 0.294 0.180 0.514 rg 56 678 Td (Oliver Heaviside, FRS) Tj ET
+BT /F1 9.5 Tf 0.33 0.32 0.38 rg 56 662 Td (Independent Scholar, Torquay, Devon, UK   \(oliver@heaviside.example\)) Tj ET
+q 0.85 0.84 0.90 RG 0.8 w 56 646 m 556 646 l S Q
+BT /F2 10.5 Tf 0.294 0.180 0.514 rg 56 626 Td (ABSTRACT) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 608 Td (We introduce a direct algebraic calculus for linear differential operators arising in transient) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 593 Td (electromagnetic wave propagation, telegraph cable diffusion, and heat conduction. By denoting) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 578 Td (differentiation with respect to time as the operator p = d/dt acting on the unit step function H\(t\),) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 563 Td (circuit impedance and boundary-value problems reduce to compact algebraic manipulations.) Tj ET
+q 0.85 0.84 0.90 RG 0.8 w 56 546 m 556 546 l S Q
+BT /F2 12 Tf 0.09 0.08 0.10 rg 56 522 Td (1. Algebraic Formulation of Transient Operators) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 502 Td (Consider a linear electrical network initially at rest, excited at t = 0 by a unit electromotive force) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 487 Td (represented by the unit step function H\(t\) = 0 for t < 0 and H\(t\) = 1 for t >= 0. Replacing d/dt by) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 472 Td (the operational symbol p yields the resistance operator Z\(p\), from which the current follows as:) Tj ET
+BT /F2 12 Tf 0.294 0.180 0.514 rg 215 446 Td (I\(t\) = [ 1 / Z\(p\) ] H\(t\)) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 420 Td (For a series RL circuit with Z\(p\) = R + L*p, expanding in inverse powers of p immediately produces) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 405 Td (the exact exponential rise I\(t\) = \(1 / R\) * \(1 - exp\(-R*t / L\)\) * H\(t\) without undetermined constants.) Tj ET
+BT /F2 12 Tf 0.09 0.08 0.10 rg 56 372 Td (2. Fractional Operators in Cable Diffusion) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 352 Td (In a diffusive submarine telegraph cable of resistance R and capacitance C per unit length, the) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 337 Td (input admittance scales as p^\(1/2\). Interpreting p^\(1/2\) H\(t\) = 1 / sqrt\(pi * t\) via generalized) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 322 Td (gamma-function identities resolves long-cable arrival curves in a single line of algebra.) Tj ET
+BT /F2 12 Tf 0.09 0.08 0.10 rg 56 289 Td (3. Remarks on Rigor and Physical Utility) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 269 Td (Mathematics is an experimental science, and definitions do not come first, but later on. Shall I) Tj ET
+BT /F1 10 Tf 0.09 0.08 0.10 rg 56 254 Td (refuse my dinner because I do not fully understand the process of digestion?) Tj ET
+q 0.85 0.84 0.90 RG 0.8 w 56 170 m 556 170 l S Q
+BT /F2 9.5 Tf 0.33 0.32 0.38 rg 56 148 Td (TEMPLATE PLACEHOLDER PAPER PDF) Tj ET
+BT /F3 9.5 Tf 0.33 0.32 0.38 rg 56 132 Td (This 1-page sample PDF demonstrates local PDF hosting via `pdf = {operators-physical-math.pdf}`) Tj ET
+BT /F3 9.5 Tf 0.33 0.32 0.38 rg 56 118 Td (in src/data/publications.bib. Replace or remove files in public/pdfs/ with your own papers.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Title (On Operators in Physical Mathematics) /Author (Oliver Heaviside) /Subject (Placeholder Paper PDF for Academic Site Template) /Producer (Academic Site Template PDF Generator) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000337 00000 n 
+0000000412 00000 n 
+0000000490 00000 n 
+0000003993 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+4196
+%%EOF

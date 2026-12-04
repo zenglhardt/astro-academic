@@ -1,0 +1,33 @@
+# News items, newest first. `text` is Markdown. `pub` (optional) links a paper by its key in publications.bib.
+
+- date: 1922-05-01
+  text: >-
+    Honored to be named the very first recipient of the Institution of Electrical Engineers' **Faraday Medal** — delivered directly to my parlor in Torquay!
+
+- date: 1902-12-15
+  text: >-
+    Published our *Encyclopædia Britannica* article proposing a conducting ionized layer in the upper atmosphere to explain how wireless telegraphy bends around the Earth's curvature.
+  pub: kennelly-heaviside-layer
+
+- date: 1899-03-10
+  text: >-
+    Replaced the remaining chairs in my Devon study with locally quarried blocks of granite — far quieter acoustics and zero wobbling during long derivations.
+
+- date: 1893-01-20
+  text: >-
+    *On Operators in Physical Mathematics* is out in the *Proceedings of the Royal Society*. The pure mathematicians remain skeptical of my operational calculus, though I decline to refuse my dinner merely because I do not fully understand digestion.
+  pub: operators-physical-math
+
+- date: 1892-06-15
+  text: >-
+    Published the full vector reformulation of Maxwell's equations in *Philosophical Transactions of the Royal Society A*, reducing twenty scalar equations to four symmetric vector lines.
+  pub: electromagnetic-theory-vectors
+
+- date: 1891-06-04
+  text: >-
+    Elected Fellow of the Royal Society of London (FRS). Still prefer working from home in Torquay rather than attending London committee meetings.
+
+- date: 1887-06-03
+  text: >-
+    Proved in *The Electrician* that adding distributed inductance (`RC = LG`) produces a distortionless telegraph cable — awaiting a polite retraction from the Post Office chief electrician.
+  pub: distortionless-telegraph-line

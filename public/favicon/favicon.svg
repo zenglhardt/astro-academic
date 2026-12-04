@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { stroke: #16151a; }
+    @media (prefers-color-scheme: dark) {
+      svg { stroke: #ffffff; }
+    }
+  </style>
+  <polygon points="3.5,5 20.5,5 12,19.5" />
+  <path d="M7.5,9.5 Q9.75,7.2 12,9.5 T16.5,9.5" stroke-width="1.75" />
+</svg>

@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import News from '../components/News.astro';
+import Icon from '../components/Icon.astro';
+import siteConfig from '../../site.config';
+import { externalAttrs, withBase } from '../lib/config';
+import { resolveSiteAsset } from '../lib/assets';
+
+const { profile, news, base } = siteConfig;
+const headshot = resolveSiteAsset(profile.photo);
+
+const aboutEntry = await getEntry('pages', 'about');
+if (!aboutEntry) throw new Error('Missing src/content/pages/about.md');
+const { Content: About } = await render(aboutEntry);
+
+const sameAs = profile.links.filter((l) => /^https?:\/\//i.test(l.href)).map((l) => l.href);
+const personSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(withBase('/', base), Astro.site ?? siteConfig.url).toString(),
+  ...(profile.title ? { jobTitle: profile.title } : {}),
+  ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
+  ...(profile.affiliation
+    ? { affiliation: { '@type': 'Organization', name: profile.affiliation } }
+    : {}),
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
+---
+<Layout ogType="profile">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+  <!-- Identity. Phones: square photo beside name and title, links on a full-width row below.
+       Wider screens: natural 1:1 photo on the right, vertically balanced with name, title, and links. -->
+  <section
+    aria-label="Introduction"
+    class:list={[
+      'border-b border-rule pb-6 sm:pb-7',
+      headshot && 'grid grid-cols-[76px_1fr] items-center gap-x-4 sm:grid-cols-[1fr_136px] sm:items-start sm:gap-x-10',
+    ]}
+  >
+    {headshot && (
+      <Image
+        src={headshot}
+        alt={profile.photoAlt}
+        width={280}
+        height={280}
+        loading="eager"
+        class="col-start-1 row-start-1 size-[76px] rounded-md border border-rule bg-surface object-cover sm:col-start-2 sm:row-span-2 sm:size-[136px] sm:self-center"
+      />
+    )}
+    <div class:list={['min-w-0', headshot && 'col-start-2 row-start-1 sm:col-start-1']}>
+      <h1 class="text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[36px]">{profile.name}</h1>
+      {profile.title && (
+        <p class="mt-1 text-[15px] leading-snug text-muted sm:mt-2 sm:text-[16px]">
+          {profile.title}
+        </p>
+      )}
+      {profile.location && (
+        <p class="mt-0.5 flex items-center gap-1.5 text-[14.5px] text-muted sm:text-[15px]">
+          <Icon name="location" class="size-[15px] shrink-0 text-muted/80" />
+          <span><span class="sr-only">Location: </span>{profile.location}</span>
+        </p>
+      )}
+    </div>
+    {profile.links.length > 0 && (
+      <ul
+        class:list={[
+          'mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[14px] sm:mt-4 sm:gap-x-5 sm:text-[14.5px]',
+          headshot && 'col-span-2 sm:col-span-1 sm:col-start-1 sm:row-start-2 sm:self-start',
+        ]}
+      >
+        {profile.links.map((l) => {
+          const href = withBase(l.href, base);
+          return (
+            <li>
+              <a
+                href={href}
+                {...externalAttrs(href)}
+                class="group inline-flex items-center gap-1.5 rounded-sm font-medium text-ink/85 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+              >
+                {l.icon && <Icon name={l.icon} class="size-[15px] shrink-0 text-muted transition-colors group-hover:text-accent" />}
+                <span>{l.label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </section>
+
+  <section aria-label="About" class="prose-site pt-6 sm:pt-7">
+    <About />
+  </section>
+
+  {news.enabled && <News />}
+</Layout>

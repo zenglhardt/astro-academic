@@ -1,0 +1,182 @@
+---
+// Every page: <head>, the sticky one-row menu, the page body, and the footer.
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import siteConfig from '../../site.config';
+import { withBase } from '../lib/config';
+import { resolveSiteAsset } from '../lib/assets';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  /** Page name for the browser tab; omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Open Graph type; 'profile' on the home page, 'website' elsewhere. */
+  ogType?: 'profile' | 'website';
+  /** Set true on 404 or error pages to omit canonical/og:url and prevent indexing. */
+  noindex?: boolean;
+}
+
+const { profile, nav, seo, fonts, footer, base } = siteConfig;
+const {
+  title,
+  description = seo.description,
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${profile.name}` : profile.name;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const siteBase = Astro.site ?? new URL(siteConfig.url);
+const canonicalUrl = new URL(Astro.url.pathname, siteBase);
+
+const ogSource = resolveSiteAsset(seo.ogImage);
+const ogImage = ogSource ? await getImage({ src: ogSource, width: 600, height: 600, format: 'jpeg' }) : undefined;
+const ogImageUrl = ogImage ? new URL(ogImage.src, siteBase) : undefined;
+const homeHref = withBase('/', base);
+const fontMimeType = (href: string) => {
+  const clean = href.split(/[?#]/)[0].toLowerCase();
+  if (clean.endsWith('.woff2')) return 'font/woff2';
+  if (clean.endsWith('.woff')) return 'font/woff';
+  if (clean.endsWith('.ttf')) return 'font/ttf';
+  if (clean.endsWith('.otf')) return 'font/otf';
+  return undefined;
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={seo.themeColor} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+
+    {fonts.googleFontsUrl && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href={fonts.googleFontsUrl} />
+      </>
+    )}
+    {fonts.preload.map((href) => (
+      <link rel="preload" href={withBase(href, base)} as="font" type={fontMimeType(href)} crossorigin />
+    ))}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.name} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {ogImageUrl && (
+      <>
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:width" content="600" />
+        <meta property="og:image:height" content="600" />
+        <meta property="og:image:alt" content={profile.photoAlt} />
+      </>
+    )}
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <!-- Lets the CSS hide things (older news, closed panels) that only a script can toggle. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <link rel="icon" href={withBase('/favicon.ico', base)} sizes="32x32" />
+    <link rel="icon" href={withBase('/favicon/favicon.svg', base)} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/favicon/apple-touch-icon.png', base)} />
+    <link rel="manifest" href={withBase('/site.webmanifest', base)} />
+
+    <slot name="head" />
+
+    {
+      import.meta.env.PROD && seo.googleAnalyticsId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${seo.googleAnalyticsId}`} />
+          <script is:inline define:vars={{ id: seo.googleAnalyticsId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', id);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col bg-paper font-sans text-[15.5px] leading-[1.65] text-ink selection:bg-accent-bg sm:text-[16px]">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:border focus:border-rule focus:bg-paper focus:px-3 focus:py-1.5 focus:text-sm focus:font-medium focus:text-accent focus:shadow-sm focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-sm">
+      <div
+        class:list={[
+          'mx-auto flex h-12 max-w-[760px] items-center justify-between gap-4 sm:h-14 sm:px-6',
+          nav.length > 4 ? 'px-4' : 'px-5',
+        ]}
+      >
+        <!-- Phones have no room for the name beside the menu items; the page itself shows it. -->
+        <a
+          href={homeHref}
+          class="hidden whitespace-nowrap rounded-sm text-[17px] font-semibold tracking-[-0.025em] transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 sm:inline sm:text-[18px]"
+        >
+          {profile.name}
+        </a>
+        <nav aria-label="Main" class="h-full w-full min-w-0 sm:w-auto">
+          <ul
+            class:list={[
+              'flex h-full items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-start sm:gap-x-7 sm:overflow-visible sm:text-[15px]',
+              nav.length <= 4
+                ? 'justify-between gap-x-5 text-[15px]'
+                : 'justify-between gap-x-2.5 text-[13.5px] min-[360px]:gap-x-3.5 min-[360px]:text-[14px]',
+            ]}
+          >
+            {nav.map((item) => {
+              const href = withBase(item.href, base);
+              const isExternal = Boolean(item.external);
+              const active = !isExternal && here === href.replace(/\/?$/, '/');
+              return (
+                <li class="flex h-full shrink-0 items-center">
+                  <a
+                    href={href}
+                    {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'relative inline-flex h-full items-center gap-0.5 whitespace-nowrap rounded-sm transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2',
+                      active ? 'font-medium text-ink' : 'text-muted',
+                    ]}
+                  >
+                    {item.label}
+                    {isExternal && <Icon name="external" class="size-3.5 opacity-75" strokeWidth={1.5} />}
+                    {active && <span class="absolute inset-x-0 bottom-0 h-0.5 bg-accent" />}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto w-full max-w-[760px] flex-1 px-5 pt-7 pb-20 sm:px-6 sm:pt-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-rule">
+      <div class="mx-auto flex max-w-[760px] items-center justify-between gap-2 px-5 py-6 font-mono text-[12px] text-muted sm:px-6">
+        <span>© {new Date().getFullYear()} {footer.copyrightName}</span>
+        {footer.note && <span>{footer.note}</span>}
+      </div>
+    </footer>
+  </body>
+</html>
