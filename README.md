@@ -1,8 +1,10 @@
 # astro-academic
 
-A fast, minimal, customizable personal academic website template built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.com), BibTeX publications, and Markdown/YAML content.
+A fast, minimal, customizable personal academic website template built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.com), BibTeX publications, and Markdown/YAML content. 
 
-Out of the box, the template ships with a complete fictional demo persona (**Oliver Heaviside**, self-taught mathematician & electrical engineer in Torquay, Devon) so you can see every feature working before replacing it with your own details.
+I made this template originally for my [research homepage](https://zachary.englhardt.com) as I grew tired of fighting with my old Jekyll stack and wanted something simple and easy to maintain. 
+
+Out of the box, the template ships with a complete fictional demo persona (**Oliver Heaviside**, self-taught mathematician & electrical engineer in Torquay, Devon) so you can see every feature working before you (or your agent) follow along the instructions below to update with your own content and aesthetics. 
 
 ## Features
 
